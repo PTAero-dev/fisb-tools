@@ -720,14 +720,18 @@
                                 <div class="panel-head">
                                     <h2>DME Arc Intercept</h2><span class="spacer"></span>
                                     <button class="btn sm danger-ghost"
-                                        onclick="clearIds('ai-id','ai-arc','ai-radial','ai-cur','ai-hgt'); calcArcIntercept();"><svg
+                                        onclick="clearIds('ai-id','ai-arc','ai-radial','ai-cur','ai-currad','ai-hgt'); calcArcIntercept();"><svg
                                             class="i sm">
                                             <use href="#ic-reset" />
                                         </svg>Reset</button>
                                 </div>
                                 <div class="panel-body">
+                                    <div class="seg block" style="height:44px; margin-bottom:14px;">
+                                        <button id="ai-op-join" class="active c-cyan" onclick="setArcIntOp('join')" title="Lead DME to turn from a radial onto the arc">Radial → Arc</button>
+                                        <button id="ai-op-leave" class="c-amber" onclick="setArcIntOp('leave')" title="Lead radial to turn from the arc onto a radial">Arc → Radial</button>
+                                    </div>
                                     <div class="field">
-                                        <label>Joining the arc from</label>
+                                        <label id="ai-mode-lbl">Joining the arc from</label>
                                         <div class="seg block" style="height:44px;">
                                             <button id="ai-in" class="active c-cyan" onclick="setArcIntMode('in')">Inbound (to VOR)</button>
                                             <button id="ai-out" class="c-amber" onclick="setArcIntMode('out')">Outbound (from VOR)</button>
@@ -751,7 +755,7 @@
                                         </div>
                                     </div>
                                     <div class="fields" style="margin-top:12px;">
-                                        <div class="field"><label class="c-cyan">Radial (optional)</label>
+                                        <div class="field"><label class="c-cyan" id="ai-radial-lbl">Radial (optional)</label>
                                             <div class="input-wrap"><input type="number" inputmode="decimal"
                                                     id="ai-radial" placeholder="e.g. 090"
                                                     oninput="if(this.value.length>3) this.value=this.value.slice(0,3); validateDeg360(this); calcArcIntercept()"><span
@@ -785,21 +789,23 @@
                                     </div>
                                     <div class="section-label" style="margin-top:16px;">Where am I now</div>
                                     <div class="fields">
-                                        <div class="field"><label>Current DME</label>
+                                        <div class="field" id="ai-cur-f"><label>Current DME</label>
                                             <div class="input-wrap"><input type="number" inputmode="decimal"
                                                     id="ai-cur" placeholder="e.g. 17" min="0" step="0.1"
                                                     oninput="calcArcIntercept()"><span class="unit">NM</span></div>
+                                        </div>
+                                        <div class="field" id="ai-currad-f" style="display:none;"><label>Current Radial</label>
+                                            <div class="input-wrap"><input type="number" inputmode="decimal"
+                                                    id="ai-currad" placeholder="e.g. 070"
+                                                    oninput="if(this.value.length>3) this.value=this.value.slice(0,3); validateDeg360(this); calcArcIntercept()"><span
+                                                    class="unit">°</span></div>
                                         </div>
                                         <div class="field"><label>To turn point</label>
                                             <div class="input-wrap"><input type="text" id="ai-togo" disabled
                                                     class="mono" value="--"></div>
                                         </div>
                                     </div>
-                                    <p class="panel-note" style="margin:12px 0 0;">Track along the radial, then turn
-                                        onto the arc at constant ground speed with no wind; the roll-out is
-                                        tangent to the arc. Turn radius uses ground speed. DME is slant range: enter
-                                        your height above the DME to correct for it (the arc DME is treated as a DME
-                                        reading).</p>
+                                    <p class="panel-note" style="margin:12px 0 0;" id="ai-note"></p>
                                 </div>
                             </div>
                             <div class="col">
@@ -812,12 +818,12 @@
                                             style="margin-bottom:12px; white-space:normal;"></div>
                                         <div class="stats">
                                             <div class="stat hero t-amber">
-                                                <div class="k">Start Turn At</div>
+                                                <div class="k" id="ai-start-k">Start Turn At</div>
                                                 <div class="v" id="ai-start">-- DME</div>
                                                 <div class="s" id="ai-start-s"></div>
                                             </div>
                                             <div class="stat hero t-cyan">
-                                                <div class="k">Lead Distance</div>
+                                                <div class="k" id="ai-lead-k">Lead Distance</div>
                                                 <div class="v" id="ai-lead">-- NM</div>
                                                 <div class="s" id="ai-lead-s"></div>
                                             </div>
@@ -841,7 +847,7 @@
                                         </div>
                                         <div class="stats" style="margin-top:10px;">
                                             <div class="stat t-green">
-                                                <div class="k">Roll Out On</div>
+                                                <div class="k" id="ai-rollout-k">Roll Out On</div>
                                                 <div class="v" id="ai-rollout" style="font-size:17px;">--</div>
                                                 <div class="s" id="ai-rollout-s"></div>
                                             </div>

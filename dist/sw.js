@@ -1,5 +1,5 @@
 // AEROTHAI FISB Tools (NOV 26) — Offline PWA Service Worker
-const CACHE_NAME = 'fisb-tools-nov26-v3';
+const CACHE_NAME = 'fisb-tools-nov26-v4';
 const CORE_ASSETS = [
   './',
   './index.html',

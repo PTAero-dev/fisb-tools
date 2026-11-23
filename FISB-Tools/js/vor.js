@@ -1172,7 +1172,7 @@ App.register('vor', {
     onShow(pane) {
         if (pane === 'orbit' || !pane) { calculateVOR(); calcVorTime(); drawVorCompass(); }
         if (pane === 'pred') drawPredCompass();
-        if (pane === 'arcint') calcArcIntercept();
+        if (pane === 'arcint') setArcIntOp(aiOp);
         if (pane === 'siting') { calcVorSiting(); if (vsatScene) vsatScene.resize(); }
         if (pane === 'signal') { bindFsplHover(); calcSignalAnalysis(); }
     }
