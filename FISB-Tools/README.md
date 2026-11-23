@@ -15,7 +15,7 @@ This is a redesign of `dist/index.html` (v1.1, JUN 26). It has the same tools an
 | 760–1100 px (tablet) | Icon rail; single column below 1000 px |
 | < 760 px (phone) | Bottom tab bar (Gradient · PAPI · VOR · ILS · More) |
 
-- Each tool's cards are split into sub-tabs, for example VOR: Orbit / Prediction / Siting / Signal.
+- Each tool's cards are split into sub-tabs, for example VOR: Orbit / Prediction / Arc Intercept / Siting / Signal.
 - The URL hash remembers the current tool and sub-tab (`#vor/siting`).
 - The dark / light theme is stored in `localStorage` under the same `theme` key as v1.
 
